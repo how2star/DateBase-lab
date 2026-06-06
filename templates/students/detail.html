@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ student.name }} ({{ student.student_id }})</h2>
+    <div>
+        <a href="{{ url_for('student_edit', student_id=student.student_id) }}" class="btn btn-warning">编辑</a>
+        <a href="{{ url_for('student_list') }}" class="btn btn-secondary">返回</a>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <table class="table">
+            <tr><th>性别</th><td>{{ student.gender }}</td></tr>
+            <tr><th>专业</th><td>{{ student.major }}</td></tr>
+            <tr><th>电话</th><td>{{ student.phone or '-' }}</td></tr>
+            <tr><th>邮箱</th><td>{{ student.email or '-' }}</td></tr>
+            <tr><th>入学年份</th><td>{{ student.enrollment_year or '-' }}</td></tr>
+        </table>
+    </div>
+    <div class="col-md-8">
+        {% if stats %}
+        <div class="row mb-3">
+            <div class="col-4"><div class="card text-center"><div class="card-body"><h4>{{ stats.total_borrows }}</h4><small>总借阅</small></div></div></div>
+            <div class="col-4"><div class="card text-center"><div class="card-body"><h4>{{ stats.current_borrows }}</h4><small>当前借出</small></div></div></div>
+            <div class="col-4"><div class="card text-center"><div class="card-body"><h4>{{ stats.total_fines }}</h4><small>累计罚款</small></div></div></div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+<h4 class="mt-4">借阅记录</h4>
+<table class="table table-sm">
+    <thead><tr><th>ID</th><th>图书</th><th>借出</th><th>应还</th><th>归还</th><th>状态</th></tr></thead>
+    <tbody>
+        {% for b in borrows %}
+        <tr>
+            <td>{{ b.borrow_id }}</td>
+            <td>{{ b.book_title }}</td>
+            <td>{{ b.borrow_date }}</td>
+            <td>{{ b.due_date }}</td>
+            <td>{{ b.return_date or '-' }}</td>
+            <td><span class="badge bg-{{ 'success' if b.status=='已还' else ('danger' if b.status=='逾期' else 'primary') }}">{{ b.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">暂无借阅记录</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

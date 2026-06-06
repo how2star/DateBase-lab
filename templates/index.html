@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}首页 - 图书馆管理系统{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-speedometer2"></i> 系统仪表盘</h2>
+<div class="row">
+    <div class="col-md-3 mb-3">
+        <div class="card card-stats border-primary">
+            <div class="card-body">
+                <h6 class="text-muted">图书总数</h6>
+                <h2>{{ book_count }}</h2>
+                <a href="{{ url_for('book_list') }}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card card-stats border-success">
+            <div class="card-body">
+                <h6 class="text-muted">学生总数</h6>
+                <h2>{{ student_count }}</h2>
+                <a href="{{ url_for('student_list') }}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card card-stats border-warning">
+            <div class="card-body">
+                <h6 class="text-muted">当前借出</h6>
+                <h2>{{ active_borrows }}</h2>
+                <a href="{{ url_for('borrow_list') }}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card card-stats border-danger">
+            <div class="card-body">
+                <h6 class="text-muted">逾期未还</h6>
+                <h2>{{ overdue_count }}</h2>
+                <a href="{{ url_for('overdue_list') }}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

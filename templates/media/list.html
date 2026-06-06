@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}多媒体管理{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-file-earmark-image"></i> 多媒体资源管理</h2>
+    <a href="{{ url_for('media_upload') }}" class="btn btn-primary"><i class="bi bi-upload"></i> 上传文件</a>
+</div>
+
+<form class="mb-4" method="get">
+    <div class="d-flex align-items-center gap-2">
+        <span class="text-muted">筛选类型：</span>
+        <select class="form-select w-auto" name="type" onchange="this.form.submit()">
+            <option value="">全部类型</option>
+            <option value="image" {% if file_type=='image' %}selected{% endif %}>图片</option>
+            <option value="video" {% if file_type=='video' %}selected{% endif %}>视频</option>
+            <option value="document" {% if file_type=='document' %}selected{% endif %}>文档</option>
+        </select>
+    </div>
+</form>
+
+{# 按图书分组显示有资源的图书 #}
+{% for book in books_with_media %}
+{% set media_list = book_media.get(book.book_id, []) %}
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+                <i class="bi bi-book"></i> {{ book.title }}
+            </h5>
+            <div>
+                <span class="badge bg-light text-dark">{{ book.author }}</span>
+                <span class="badge bg-light text-dark">ISBN: {{ book.isbn }}</span>
+                <a href="{{ url_for('media_upload', entity='book', eid=book.book_id) }}" class="btn btn-sm btn-light ms-2">
+                    <i class="bi bi-plus"></i> 添加资源
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            {% for f in media_list %}
+            <div class="col-md-3 mb-3">
+                <div class="card h-100">
+                    {% if f.file_type == 'image' %}
+                    <img src="{{ url_for('static', filename=f.file_path) }}" class="card-img-top" style="height:160px;object-fit:cover">
+                    {% elif f.file_type == 'video' %}
+                    <video controls style="height:160px;width:100%;object-fit:cover">
+                        <source src="{{ url_for('static', filename=f.file_path) }}">
+                    </video>
+                    {% else %}
+                    <div class="card-body text-center" style="height:160px;display:flex;align-items:center;justify-content:center;background:#f8f9fa;cursor:pointer" onclick="previewPdf('{{ url_for('static', filename=f.file_path) }}', '{{ f.file_name }}')">
+                        <div>
+                            <i class="bi bi-file-earmark-pdf" style="font-size:3rem;color:#dc3545"></i>
+                            <div class="mt-2"><small>{{ f.file_name }}</small></div>
+                            <div><small class="text-primary">点击预览</small></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div class="card-body p-2">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                {% if f.description %}
+                                <span class="badge bg-info">{{ f.description }}</span>
+                                {% endif %}
+                                <br>
+                                <small class="text-muted">{{ f.file_name[:25] }}{% if f.file_name|length > 25 %}...{% endif %}</small><br>
+                                <small>{{ {'image':'图片','video':'视频','document':'文档'}.get(f.file_type, f.file_type) }} | {{ (f.file_size/1024)|round(1) }}KB</small>
+                            </div>
+                            <form method="post" action="{{ url_for('media_delete', fid=f.file_id) }}" onsubmit="return confirm('确定删除此文件？')">
+                                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{# 显示暂无资源的图书 #}
+{% if books_without_media %}
+<div class="card mb-4">
+    <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0"><i class="bi bi-book"></i> 暂无资源的图书</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            {% for book in books_without_media %}
+            <div class="col-md-4 mb-2">
+                <div class="d-flex justify-content-between align-items-center p-2 border rounded">
+                    <div>
+                        <strong>{{ book.title }}</strong><br>
+                        <small class="text-muted">{{ book.author }}</small>
+                    </div>
+                    <a href="{{ url_for('media_upload', entity='book', eid=book.book_id) }}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-upload"></i> 上传
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{# 其他未关联图书的文件 #}
+{% if other_files %}
+<div class="card mb-4">
+    <div class="card-header bg-warning">
+        <h5 class="mb-0"><i class="bi bi-question-circle"></i> 未关联图书的文件</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            {% for f in other_files %}
+            <div class="col-md-3 mb-3">
+                <div class="card h-100">
+                    {% if f.file_type == 'image' %}
+                    <img src="{{ url_for('static', filename=f.file_path) }}" class="card-img-top" style="height:160px;object-fit:cover">
+                    {% elif f.file_type == 'video' %}
+                    <video controls style="height:160px;width:100%;object-fit:cover">
+                        <source src="{{ url_for('static', filename=f.file_path) }}">
+                    </video>
+                    {% else %}
+                    <div class="card-body text-center" style="height:160px;display:flex;align-items:center;justify-content:center;background:#f8f9fa;cursor:pointer" onclick="previewPdf('{{ url_for('static', filename=f.file_path) }}', '{{ f.file_name }}')">
+                        <div>
+                            <i class="bi bi-file-earmark-pdf" style="font-size:3rem;color:#dc3545"></i>
+                            <div class="mt-2"><small class="text-primary">点击预览</small></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div class="card-body p-2">
+                        <small class="text-muted">{{ f.file_name[:30] }}</small><br>
+                        <small>{{ {'image':'图片','video':'视频','document':'文档'}.get(f.file_type, f.file_type) }} | {{ (f.file_size/1024)|round(1) }}KB</small>
+                        <form method="post" action="{{ url_for('media_delete', fid=f.file_id) }}" class="mt-1" onsubmit="return confirm('确定删除？')">
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{# 如果没有任何文件 #}
+{% if not books_with_media and not books_without_media and not other_files %}
+<div class="text-center py-5">
+    <i class="bi bi-folder2-open" style="font-size: 4rem; color: #6c757d;"></i>
+    <h4 class="mt-3 text-muted">暂无多媒体文件</h4>
+    <p class="text-muted">点击上方"上传文件"按钮添加资源</p>
+</div>
+{% endif %}
+
+<!-- PDF预览模态框 -->
+<div class="modal fade" id="pdfPreviewModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="pdfPreviewTitle">电子书预览</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0" style="height:80vh">
+                <iframe id="pdfPreviewFrame" style="width:100%;height:100%;border:none"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function previewPdf(url, name) {
+    document.getElementById('pdfPreviewTitle').textContent = '电子书预览 - ' + name;
+    document.getElementById('pdfPreviewFrame').src = url;
+    new bootstrap.Modal(document.getElementById('pdfPreviewModal')).show();
+}
+</script>
+{% endblock %}

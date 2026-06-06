@@ -1,0 +1,338 @@
+/* ==================== Design System: Library Management System ==================== */
+/* Style: Minimalism & Swiss Style */
+/* Colors: Professional Blue + Academic Green */
+
+:root {
+    --color-primary: #2563EB;
+    --color-primary-hover: #1D4ED8;
+    --color-on-primary: #FFFFFF;
+    --color-secondary: #3B82F6;
+    --color-accent: #059669;
+    --color-accent-hover: #047857;
+    --color-background: #F8FAFC;
+    --color-foreground: #0F172A;
+    --color-muted: #F1F5F9;
+    --color-border: #E2E8F0;
+    --color-destructive: #DC2626;
+    --color-ring: #2563EB;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --transition-fast: 150ms ease;
+    --transition-normal: 200ms ease;
+    --transition-slow: 300ms ease;
+}
+
+/* ==================== Base ==================== */
+body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: 'Crimson Pro', 'Georgia', serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    color: var(--color-foreground);
+}
+
+/* ==================== Navbar ==================== */
+.navbar {
+    background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%) !important;
+    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+}
+
+.nav-link {
+    transition: all var(--transition-normal);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem !important;
+    margin: 0 0.125rem;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==================== Cards ==================== */
+.card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background-color: var(--color-muted);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 600;
+}
+
+.card-stats {
+    border-left: 4px solid;
+    transition: all var(--transition-normal);
+}
+
+.card-stats:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-stats.border-primary { border-left-color: var(--color-primary); }
+.card-stats.border-success { border-left-color: var(--color-accent); }
+.card-stats.border-warning { border-left-color: #D97706; }
+.card-stats.border-danger { border-left-color: var(--color-destructive); }
+.card-stats.border-info { border-left-color: #0EA5E9; }
+
+/* ==================== Buttons ==================== */
+.btn {
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    transition: all var(--transition-normal);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.btn-success {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.btn-success:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.btn-outline-primary {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+/* ==================== Tables ==================== */
+.table {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.table thead th {
+    background-color: var(--color-muted);
+    border-bottom: 2px solid var(--color-border);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748B;
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: background-color var(--transition-fast);
+}
+
+.table tbody tr:hover {
+    background-color: rgba(37, 99, 235, 0.04);
+}
+
+.table td {
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* ==================== Forms ==================== */
+.form-control, .form-select {
+    border-radius: var(--radius-md);
+    border-color: var(--color-border);
+    transition: all var(--transition-normal);
+    padding: 0.625rem 0.875rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: #475569;
+    margin-bottom: 0.375rem;
+}
+
+/* ==================== Badges ==================== */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    padding: 0.375em 0.75em;
+    border-radius: var(--radius-sm);
+}
+
+/* ==================== Alerts ==================== */
+.alert {
+    border-radius: var(--radius-md);
+    border: none;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==================== Login Page ==================== */
+.login-card .card {
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.login-card .nav-tabs .nav-link {
+    font-weight: 500;
+    color: #64748B;
+    border: none;
+    border-bottom: 2px solid transparent;
+}
+
+.login-card .nav-tabs .nav-link.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+    background: transparent;
+}
+
+/* ==================== Book Detail ==================== */
+.book-cover {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    transition: transform var(--transition-normal);
+}
+
+.book-cover:hover {
+    transform: scale(1.02);
+}
+
+/* ==================== Student Book List ==================== */
+.book-list-item {
+    transition: all var(--transition-normal);
+}
+
+.book-list-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.book-list-item img {
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    object-fit: cover;
+}
+
+/* ==================== Media Preview ==================== */
+.media-preview {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+/* ==================== Footer ==================== */
+footer {
+    background-color: var(--color-muted);
+    border-top: 1px solid var(--color-border);
+}
+
+/* ==================== Scrollbar ==================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-muted);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+/* ==================== Focus States ==================== */
+*:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+/* ==================== Animations ==================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+
+    .btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+    }
+}

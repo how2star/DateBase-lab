@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}借书{% endblock %}
+{% block content %}
+<h2><i class="bi bi-book"></i> 借书登记</h2>
+<form method="post" class="mt-3">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">学生 *</label>
+            <select class="form-select" name="student_id" required>
+                <option value="">请选择学生</option>
+                {% for s in students %}
+                <option value="{{ s.student_id }}">{{ s.name }} ({{ s.student_id }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">图书 *</label>
+            <select class="form-select" name="book_id" required>
+                <option value="">请选择图书</option>
+                {% for b in books %}
+                <option value="{{ b.book_id }}">{{ b.title }} (可借: {{ b.available_copies }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">经办管理员</label>
+            <select class="form-select" name="librarian_id">
+                {% for l in librarians %}
+                <option value="{{ l.librarian_id }}">{{ l.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">借阅天数</label>
+            <input type="number" class="form-control" name="borrow_days" value="30" min="1" max="180">
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">确认借书</button>
+    <a href="{{ url_for('borrow_list') }}" class="btn btn-secondary">取消</a>
+</form>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}逾期管理{% endblock %}
+{% block content %}
+<h2><i class="bi bi-exclamation-triangle"></i> 逾期违期记录</h2>
+<table class="table table-striped mt-3">
+    <thead class="table-dark">
+        <tr><th>ID</th><th>学生</th><th>图书</th><th>借出日期</th><th>应还日期</th><th>逾期天数</th><th>罚款</th><th>缴费状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.overdue_id }}</td>
+            <td>{{ r.student_name }}({{ r.student_id }})</td>
+            <td>{{ r.book_title }}</td>
+            <td>{{ r.borrow_date }}</td>
+            <td>{{ r.due_date }}</td>
+            <td>{{ r.overdue_days }}</td>
+            <td>{{ r.fine_amount }} 元</td>
+            <td><span class="badge bg-{{ 'success' if r.paid_status=='已缴' else 'warning' }}">{{ r.paid_status }}</span></td>
+            <td>
+                {% if r.paid_status == '未缴' %}
+                <form method="post" action="{{ url_for('overdue_pay', oid=r.overdue_id) }}" class="d-inline">
+                    <button class="btn btn-sm btn-success">确认缴纳</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center">暂无违期记录</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

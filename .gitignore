@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flask
+instance/
+
+# Reports & docs (not part of source code, committed separately)
+docs/
+*.pdf
+db-lab02_2026_unlocked.pdf
+
+# Debug & test scripts (not part of the application)
+manual_test.py
+deep_test.py
+test_reservation_flow.py
+take_screenshots.py
+
+# Environment / secrets
+.env
+*.env
+config.local.py
+
+# MySQL data
+*.sql.bak
+
+# OMC / Claude internal state
+.omc/
+.claude/
+.claude.jsonc
+
+# Unlocked PDF copies
+*_unlocked.pdf

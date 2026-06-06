@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}图书管理{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-book"></i> 图书管理</h2>
+    <a href="{{ url_for('book_add') }}" class="btn btn-primary"><i class="bi bi-plus"></i> 添加图书</a>
+</div>
+<form class="row g-3 mb-3" method="get">
+    <div class="col-md-5">
+        <input type="text" class="form-control" name="search" value="{{ search }}" placeholder="搜索书名/作者/ISBN">
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" name="category">
+            <option value="">全部分类</option>
+            {% for c in categories %}
+            <option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-outline-primary">搜索</button>
+        <a href="{{ url_for('book_list') }}" class="btn btn-outline-secondary">重置</a>
+    </div>
+</form>
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th><th>ISBN</th><th>书名</th><th>作者</th><th>分类</th><th>总册数</th><th>可借</th><th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in books %}
+        <tr>
+            <td>{{ b.book_id }}</td>
+            <td>{{ b.isbn or '-' }}</td>
+            <td><a href="{{ url_for('book_detail', book_id=b.book_id) }}">{{ b.title }}</a></td>
+            <td>{{ b.author }}</td>
+            <td>{{ b.category or '-' }}</td>
+            <td>{{ b.total_copies }}</td>
+            <td>{{ b.available_copies }}</td>
+            <td>
+                <a href="{{ url_for('book_edit', book_id=b.book_id) }}" class="btn btn-sm btn-warning">编辑</a>
+                <form method="post" action="{{ url_for('book_delete', book_id=b.book_id) }}" class="d-inline" onsubmit="return confirm('确定删除？')">
+                    <button class="btn btn-sm btn-danger">删除</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="text-center">暂无数据</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

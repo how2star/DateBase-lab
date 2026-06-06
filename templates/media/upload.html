@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}上传文件{% endblock %}
+{% block content %}
+<h2>上传多媒体文件</h2>
+{% if entity == 'book' %}
+<p class="text-muted">关联到: 图书 #{{ eid }}</p>
+{% elif entity %}
+<p class="text-muted">关联到: {{ entity }} #{{ eid }}</p>
+{% endif %}
+<form method="post" enctype="multipart/form-data" class="mt-3">
+    {% if entity == 'book' %}
+    <div class="mb-3">
+        <label class="form-label">文件用途</label>
+        <select class="form-select" name="purpose" id="purpose-select">
+            <option value="cover">封面图片</option>
+            <option value="video_intro">视频简介</option>
+            <option value="ebook">电子书</option>
+        </select>
+    </div>
+    {% endif %}
+    <div class="mb-3">
+        <label class="form-label">
+            {% if entity == 'book' %}
+            选择文件
+            {% else %}
+            选择文件 (支持图片、视频、文档，可多选)
+            {% endif %}
+        </label>
+        <input type="file" class="form-control" name="files" multiple
+               accept="image/*,video/*,.pdf,.doc,.docx,.txt,.epub,.mobi"
+               id="file-input">
+    </div>
+    <div id="file-descriptions"></div>
+    <button type="submit" class="btn btn-primary">上传</button>
+    {% if entity == 'book' %}
+    <a href="{{ url_for('book_detail', book_id=eid) }}" class="btn btn-secondary">取消</a>
+    {% else %}
+    <a href="{{ url_for('media_list') }}" class="btn btn-secondary">取消</a>
+    {% endif %}
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+const purposeSelect = document.getElementById('purpose-select');
+const fileInput = document.getElementById('file-input');
+
+if (purposeSelect) {
+    purposeSelect.addEventListener('change', function() {
+        if (this.value === 'cover') {
+            fileInput.accept = 'image/*';
+        } else if (this.value === 'video_intro') {
+            fileInput.accept = 'video/*';
+        } else if (this.value === 'ebook') {
+            fileInput.accept = '.pdf,.epub,.mobi,.doc,.docx';
+        }
+    });
+    purposeSelect.dispatchEvent(new Event('change'));
+}
+
+fileInput.addEventListener('change', function() {
+    const container = document.getElementById('file-descriptions');
+    container.innerHTML = '';
+    for (const file of this.files) {
+        const div = document.createElement('div');
+        div.className = 'mb-2';
+        div.innerHTML = '<label class="form-label">' + file.name + ' - 描述(可选)</label>' +
+            '<input type="text" class="form-control" name="descriptions" placeholder="文件描述">';
+        container.appendChild(div);
+    }
+});
+</script>
+{% endblock %}

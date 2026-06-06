@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}预定管理{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-bookmark"></i> 预定管理</h2>
+    <a href="{{ url_for('reservation_add') }}" class="btn btn-primary"><i class="bi bi-plus"></i> 新建预定</a>
+</div>
+<form class="mb-3" method="get">
+    <select class="form-select w-auto d-inline" name="status" onchange="this.form.submit()">
+        <option value="">全部状态</option>
+        {% for s in ['有效', '待取', '已取', '已过期', '已取消'] %}
+        <option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+</form>
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr><th>ID</th><th>学生</th><th>图书</th><th>预定日期</th><th>过期日期</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+        {% for r in reservations %}
+        <tr>
+            <td>{{ r.reservation_id }}</td>
+            <td>{{ r.student_name }}</td>
+            <td>{{ r.book_title }}</td>
+            <td>{{ r.reservation_date }}</td>
+            <td>{{ r.expire_date }}</td>
+            <td>
+                {% set status_color = {'有效':'primary','待取':'warning','已取':'success','已过期':'secondary','已取消':'dark'} %}
+                <span class="badge bg-{{ status_color.get(r.status, 'secondary') }}">{{ r.status }}</span>
+            </td>
+            <td>
+                {% if r.status in ('有效', '待取') %}
+                <form method="post" action="{{ url_for('reservation_fulfill', rid=r.reservation_id) }}" class="d-inline">
+                    <button class="btn btn-sm btn-success">{% if r.status == '待取' %}<i class="bi bi-hand-index"></i> 确认领取{% else %}确认领取{% endif %}</button>
+                </form>
+                {% endif %}
+                {% if r.status in ('有效', '待取') %}
+                <form method="post" action="{{ url_for('reservation_cancel', rid=r.reservation_id) }}" class="d-inline">
+                    <button class="btn btn-sm btn-danger">取消</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center">暂无数据</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
